@@ -14,7 +14,7 @@ export function Pillars({ lang }: { lang: Lang }) {
       <Stagger
         stagger={0.14}
         amount={0.15}
-        className="relative z-10 mx-auto grid w-full max-w-6xl gap-5 px-5 pb-16 pt-12 sm:px-6 md:grid-cols-3 md:gap-4 lg:-mt-24 lg:gap-6 lg:pb-20 lg:pt-0"
+        className="relative z-10 mx-auto grid w-full max-w-6xl gap-5 px-5 pb-16 pt-14 sm:px-6 sm:pt-16 md:grid-cols-3 md:gap-4 lg:gap-6 lg:pb-20 lg:pt-20"
       >
         {t.pillars.map((p, i) => (
           <StaggerItem key={p.t} className="h-full">

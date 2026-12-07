@@ -214,7 +214,7 @@ export function Hero({ lang }: { lang: Lang }) {
       {/* Scroll cue (desktop) */}
       <motion.div
         aria-hidden
-        className="absolute bottom-36 left-1/2 hidden -translate-x-1/2 lg:block"
+        className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 lg:block"
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 2, duration: 1 }}
