@@ -33,7 +33,9 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             </nav>
           </div>
           <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 sm:flex-row">
-            <span>© 2026</span>
+            <span>
+              © {new Date().getFullYear()} TOGOLOVE. {t.rights}
+            </span>
             <a href={`mailto:${config.supportEmail}`} className="link-underline transition-colors hover:text-gold">
               {config.supportEmail}
             </a>
