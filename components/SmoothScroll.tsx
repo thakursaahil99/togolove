@@ -11,7 +11,7 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ duration: 1.15, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.14, smoothWheel: true });
     lenisRef.current = lenis;
     let raf = 0;
     const loop = (time: number) => {

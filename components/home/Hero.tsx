@@ -60,11 +60,7 @@ export function Hero({ lang }: { lang: Lang }) {
             animate={ready ? { scale: 1.04, opacity: 1 } : { scale: 1.2, opacity: 0 }}
             transition={{ scale: { duration: 2.8, ease: EASE }, opacity: { duration: 1.4 } }}
           >
-            <motion.div
-              className="absolute inset-0"
-              animate={{ scale: [1, 1.06, 1] }}
-              transition={{ duration: 24, repeat: Infinity, ease: "easeInOut", delay: 2.8 }}
-            >
+            <div className="absolute inset-0 animate-kenburns will-change-transform">
               <Image
                 src="/images/hero.png"
                 alt=""
@@ -74,7 +70,7 @@ export function Hero({ lang }: { lang: Lang }) {
                 sizes="(max-width: 640px) 420vw, (max-width: 1024px) 200vw, 100vw"
                 className="object-cover object-[70%_30%] lg:object-[85%_30%]"
               />
-            </motion.div>
+            </div>
           </motion.div>
         </motion.div>
       </motion.div>
@@ -96,12 +92,9 @@ export function Hero({ lang }: { lang: Lang }) {
         <GoldDust />
       </motion.div>
       {/* light sweep */}
-      <motion.div
+      <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-gold-light/10 to-transparent"
-        initial={{ left: "-40%" }}
-        animate={ready ? { left: ["-40%", "140%"] } : {}}
-        transition={{ duration: 2.6, ease: "easeInOut", delay: 0.6, repeat: Infinity, repeatDelay: 7 }}
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sweep bg-gradient-to-r from-transparent via-gold-light/10 to-transparent will-change-transform"
       />
 
       <motion.div
@@ -246,13 +239,18 @@ function GoldDust() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       {specks.map((s, i) => (
-        <motion.span
+        <span
           key={i}
-          className="absolute rounded-full bg-gold-light"
-          style={{ left: s.left, top: s.top, width: s.size, height: s.size, boxShadow: "0 0 12px 2px rgba(230,201,122,0.6)" }}
-          initial={{ opacity: 0, y: 0 }}
-          animate={{ opacity: [0, 0.8, 0], y: -120 }}
-          transition={{ duration: s.dur, delay: s.delay, repeat: Infinity, ease: "easeOut" }}
+          className="absolute rounded-full bg-gold-light will-change-transform"
+          style={{
+            left: s.left,
+            top: s.top,
+            width: s.size,
+            height: s.size,
+            boxShadow: "0 0 12px 2px rgba(230,201,122,0.6)",
+            opacity: 0,
+            animation: `dust ${s.dur.toFixed(2)}s ease-out ${s.delay.toFixed(2)}s infinite backwards`,
+          }}
         />
       ))}
     </div>

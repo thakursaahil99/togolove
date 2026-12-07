@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { Hero } from "@/components/home/Hero";
 import { Pillars } from "@/components/home/Pillars";
 import { HowItWorks } from "@/components/home/HowItWorks";
@@ -15,12 +16,16 @@ export default async function Home({ searchParams }: { searchParams: SearchParam
     <div className="bg-cream text-text">
       <Preloader />
       <Hero lang={lang} />
-      <Pillars lang={lang} />
-      <HowItWorks lang={lang} />
-      <Requirements lang={lang} />
-      <Privacy lang={lang} />
-      <Faq lang={lang} />
-      <Cta lang={lang} />
+      {/* Keyed by lang: sections remount on language switch so their in-view
+          animations re-run (otherwise re-keyed items stay at opacity 0). */}
+      <Fragment key={lang}>
+        <Pillars lang={lang} />
+        <HowItWorks lang={lang} />
+        <Requirements lang={lang} />
+        <Privacy lang={lang} />
+        <Faq lang={lang} />
+        <Cta lang={lang} />
+      </Fragment>
       <SiteFooter lang={lang} />
     </div>
   );

@@ -15,7 +15,7 @@ type RevealProps = HTMLMotionProps<"div"> & {
 };
 
 /** Fades + slides its children in when scrolled into view. */
-export function Reveal({ delay = 0, y = 28, x = 0, blur = true, once = true, amount = 0.25, children, ...rest }: RevealProps) {
+export function Reveal({ delay = 0, y = 28, x = 0, blur = false, once = true, amount = 0.25, children, ...rest }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y, x, filter: blur ? "blur(8px)" : "blur(0px)" }}
@@ -35,8 +35,8 @@ const containerVariants = (stagger: number, delay: number): Variants => ({
 });
 
 export const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 26, filter: "blur(6px)" },
-  show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.8, ease: EASE } },
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
 };
 
 export const itemLeftVariants: Variants = {

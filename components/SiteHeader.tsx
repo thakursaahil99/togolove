@@ -35,9 +35,9 @@ export function SiteHeader({ lang, path, overlay = false }: { lang: Lang; path: 
       <div className="fixed inset-x-0 top-0 z-50">
         <FlagBar />
         <div
-          className={`relative transition-[background-color,box-shadow,border-color,backdrop-filter] duration-500 ${
+          className={`relative transition-[background-color,box-shadow,border-color] duration-500 ${
             scrolled
-              ? "border-b border-gold/15 bg-ink/[0.93] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl"
+              ? "border-b border-gold/15 bg-ink/[0.97] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.9)]"
               : "border-b border-transparent bg-transparent"
           }`}
         >
